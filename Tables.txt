@@ -1,0 +1,45 @@
+-- Creating Database for e_commerce 
+CREATE DATABASE e_commerce;
+--  Use / Connect to the created database
+USE e_commerce;
+
+-- Creating the table named customers with id, name, email, and address;
+-- id -> It's primary key & auto increment when row added.
+-- name -> It has type String and it's required value which will not accept NULL as value.
+-- email -> It's has type String and it has to be unique.[It should not have duplicate value in the table].
+-- address -> It's has type TEXT which will accept large content of string value.
+CREATE TABLE customers(id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(255) NOT NULL, email VARCHAR(255) NOT NULL UNIQUE, address TEXT);
+
+-- Creating the table named orders with id, customer_id, order_date, and total_amount;
+-- id -> It's primary key & auto increment when row added.
+-- customer -> It has type Integer and it's a FOREIGN KEY which has a value of customers table row id.
+-- order_date -> It's has type Date and it acceipts only date object as a value.
+-- total_amount -> It's has type DECIMAL which acceipts Integer value with 10 digit value.if decimal point is there it'll have 8 digit before decimal and 2 digit after decimal.
+CREATE TABLE orders(id INT AUTO_INCREMENT PRIMARY KEY, customer_id INT, order_date DATE, total_amount DECIMAL(10,2), FOREIGN KEY(customer_id) REFERENCES customers(id));
+
+-- Creating the table named products with id, name, price, and description;
+-- id -> It's primary key & auto increment when row added.
+-- name -> It has type String and it's required value which will not accept NULL as value.
+-- price -> It's has type DECIMAL which acceipts Integer value with 10 digit value.if decimal point is there it'll have 8 digit before decimal and 2 digit after decimal.
+-- description -> It's has type TEXT which will accept large content of string value.
+CREATE TABLE products(id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(200) NOT NULL, price DECIMAL(10,2), description TEXT);
+
+-- Adding values to customer table
+INSERT INTO customers(name, email, address) VALUES ('Leoalex', 'leoalex@gmail.com', 'Door no, Street name, District name, City name, State name, Country name');
+
+INSERT INTO customers(name, email, address) VALUES ('Samxavier', 'samxavier@gmail.com', 'Door no, Street name, District name, City name, State name, Country name'), ('Thomas', 'thomas@gmail.com', 'Door no, Street name, District name, City name, State name, Country name'), ('kala', 'kala@gmail.com', 'Door no, Street name, District name, City name, State name, Country name');
+
+-- Adding values to products table
+INSERT INTO products(name, price, description) VALUES ('Shoes', 255.00, 'Fashionable shoes for the males');
+
+INSERT INTO products(name, price, description) VALUES ('XBox GamePad', 100.00, 'XBox controller for PC with wireless connection'), ('Tablet', 20.00, 'Latest android tablet with android version 15'), ('Smart Phone', 2100.00, 'Latest phone with great performances & handle-held');
+
+-- Adding values to orders table
+INSERT INTO orders(customer_id, order_date, total_amount) VALUES (1, CURDATE(), 1500.00), (3, CURDATE() - interval 35 day, 700.00), (2, CURDATE() - interval 15 day, 2000.00), (4, CURDATE() - interval 40 day, 1000.00);
+
+INSERT INTO orders(customer_id, order_date, total_amount) VALUES (3, CURDATE(), 50.00);
+
+
+SELECT * FROM products;
+SELECT * FROM customers;
+SELECT * FROM orders;
